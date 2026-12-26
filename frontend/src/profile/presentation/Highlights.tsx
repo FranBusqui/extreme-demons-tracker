@@ -5,6 +5,7 @@ import { ProgressBar } from "../../levels/presentation/ProgressBar";
 import { TierBadge } from "../../levels/presentation/TierBadge";
 import { tierStyle } from "../../levels/presentation/tiers";
 import { byAredl } from "../../list/domain/entries";
+import { VideoLink } from "../../shared/presentation/VideoLink";
 import { TierStrip } from "../../stats/presentation/TierStrip";
 import type { Profile } from "../application/ports";
 
@@ -20,12 +21,11 @@ export function Highlights({ profile: { entries, goals }, lists }: { profile: Pr
     <section className="highlights" aria-label="Lo más destacado">
       <div className="hardest" style={tierStyle(tier)}>
         <h2>Su nivel más difícil</h2>
-        <p className="title">{hardest.name}</p>
+        <p className="title">{hardest.name}{hardest.video && <VideoLink url={hardest.video} name={hardest.name} />}</p>
         <p className="facts">
           <TierBadge tier={tier} />
           <span>{positions(lists, hardest)}</span>
           {hardest.attempts !== null && <span>{hardest.attempts.toLocaleString("es")} {hardest.attempts === 1 ? "intento" : "intentos"}</span>}
-          {hardest.video && <a href={hardest.video} target="_blank" rel="noreferrer">Ver video</a>}
         </p>
         <ProgressBar percent={hardest.worstFail} completed />
       </div>

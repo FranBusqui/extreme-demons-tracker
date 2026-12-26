@@ -10,6 +10,7 @@ import { RECORD_LABELS, RecordBadge } from "../../records/presentation/RecordBad
 import { GD_RELEASE, today } from "../../shared/domain/dates";
 import { CellInput } from "../../shared/presentation/CellInput";
 import { ask } from "../../shared/presentation/dialogs";
+import { VideoLink } from "../../shared/presentation/VideoLink";
 import { byAredl, type Entry } from "../domain/entries";
 import { useTracker } from "./TrackerContext";
 
@@ -139,14 +140,13 @@ export function EntriesTable({ entries, lists: { aredl, pointercrate }, onDate, 
               <tr>
                 <td className="rank">{index + 1}</td>
                 <td className="name">
-                  <span className="title">{name}</span>
+                  <span className="title">{name}{entry.video && <VideoLink url={entry.video} name={name} />}</span>
                   <div className="short">
                     {positions({ aredl, pointercrate }, entry)}
                     {entry.attempts !== null && <div>{entry.attempts.toLocaleString("es")} {entry.attempts === 1 ? "intento" : "intentos"}</div>}
                     {records && <div>Estado: <RecordBadge record={row.record} complete={recordsComplete} /></div>}
                   </div>
                   {entry.notes && <p>{entry.notes}</p>}
-                  {entry.video && <a href={entry.video} target="_blank" rel="noreferrer" aria-label={`Ver video de ${name}`}>Ver video</a>}
                   {!readOnly && <button
                     className="edit" aria-expanded={isOpen} aria-label={`Editar datos de ${name}${left}`}
                     onClick={() => setOpen(isOpen ? open.filter(other => other !== name) : [...open, name])}

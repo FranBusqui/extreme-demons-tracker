@@ -116,7 +116,10 @@ td input[type=date] { width: 158px; padding-right: 17px; }
 .rank { width: 84px; font-size: 1.5rem; }
 .name { width: 100%; white-space: normal; font-size: 1.1rem; }
 .name p { font-size: .875rem; overflow-wrap: anywhere; }
-.name a { display: block; width: fit-content; color: var(--accent); font-size: .875rem; }
+/* El logo de la plataforma, al lado del nombre. El relleno agranda dónde se puede tocar. */
+.video { display: inline-block; margin-left: 4px; padding: 4px; vertical-align: middle; line-height: 0; }
+.video svg { width: min(1.3em, 44px); height: min(1.3em, 44px); }
+.video:hover svg { scale: 1.15; }
 .name summary { width: fit-content; font-size: .8rem; color: var(--muted); cursor: pointer; }
 .name label { margin-top: 8px; }
 .name input { width: 100%; border-color: var(--line); }
@@ -170,7 +173,6 @@ button:disabled { opacity: .5; cursor: default; }
 .highlights h2 { margin: 0 0 4px; font-size: 1rem; color: var(--muted); }
 .highlights .title { margin: 0; color: var(--ink); font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
 .highlights .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 6px 0 14px; }
-.highlights a { color: var(--accent); }
 .highlights .progress { position: relative; left: 0; width: 100%; }
 /* Mientras llegan las listas guarda el lugar, para que lo de abajo no salte. */
 .highlights:empty { min-height: 320px; }
