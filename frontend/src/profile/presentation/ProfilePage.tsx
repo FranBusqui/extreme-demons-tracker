@@ -65,7 +65,7 @@ export function ProfilePage({ id, query, loading }: Props) {
         {view === "calidad" && <QualityTable entries={profile.entries} lists={lists} readOnly />}
         {view === "pendientes" && <GoalsTable goals={profile.goals} lists={lists} readOnly />}
         {view === "" && <>
-          {listsLoading && profile.entries.length > 0 ? <div className="highlights" /> : <Highlights profile={profile} lists={lists} />}
+          {listsLoading && profile.entries.length > 0 ? <div className="highlights" /> : <Highlights profile={profile} lists={lists} records={records} />}
           {profile.entries.length > 0 && <RecordsNote checkedAt={records ? submissions?.updatedAt ?? null : undefined} readOnly />}
           <EntriesTable entries={profile.entries} lists={lists} readOnly records={records} recordsComplete={submissions !== null} />
         </>}

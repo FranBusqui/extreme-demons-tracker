@@ -132,6 +132,7 @@ export function EntriesTable({ entries, lists: { aredl, pointercrate }, onDate, 
         {rows.map(row => {
           const { entry, index } = row;
           const { name } = entry;
+          const video = entry.video ?? row.record?.video; // sin link propio, el que mandó a la AREDL
           const missing = [entry.topThen ?? row.estimate, entry.attempts, entry.worstFail, entry.enjoyment, entry.date].filter(value => value === null).length;
           const left = missing > 0 ? ` (${missing === 1 ? "falta" : "faltan"} ${missing})` : "";
           const isOpen = open.includes(name);
@@ -140,7 +141,7 @@ export function EntriesTable({ entries, lists: { aredl, pointercrate }, onDate, 
               <tr>
                 <td className="rank">{index + 1}</td>
                 <td className="name">
-                  <span className="title">{name}{entry.video && <VideoLink url={entry.video} name={name} />}</span>
+                  <span className="title">{name}{video && <VideoLink url={video} name={name} />}</span>
                   <div className="short">
                     {positions({ aredl, pointercrate }, entry)}
                     {entry.attempts !== null && <div>{entry.attempts.toLocaleString("es")} {entry.attempts === 1 ? "intento" : "intentos"}</div>}
